@@ -66,7 +66,12 @@ export default function Login() {
           clearLocalStorageAfterInterval(3600000);
         }
       } catch (error) {
-        toast.error(error.response.data.msg, toastOptions);
+        // PERBAIKAN: Penanganan error yang lebih aman
+        const errorMessage =
+          error.response && error.response.data && error.response.data.msg
+            ? error.response.data.msg
+            : "Network Error: Unable to connect to the server (e.g., CORS or server not running).";
+        toast.error(errorMessage, toastOptions);
         console.error("Error sending data to the server:", error);
       }
     }

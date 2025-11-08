@@ -1,5 +1,5 @@
-// export const host = 'https://to-do-list-backend.sachinverma28.repl.co';
-export const host = "https://to-do-server-8igw.onrender.com";
+// Otomatis deteksi environment (Docker atau lokal)
+export const host = import.meta.env.VITE_API_URL || "http://localhost:4000";
 export const registerRoute = `${host}/api/auth/register`;
 export const loginRoute = `${host}/api/auth/login`;
 export const createTaskRoute = `${host}/api/route/tasks`;
